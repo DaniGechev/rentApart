@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using RentApart.Data;
 using RentApart.Data.Models;
+using RentApart.Services;
 using RentApart.Web.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -31,6 +32,8 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.ExpireTimeSpan = TimeSpan.FromDays(7);
     options.SlidingExpiration = true;
 });
+
+builder.Services.AddScoped<IPropertyService, PropertyService>();
 
 builder.Services.AddControllersWithViews();
 
