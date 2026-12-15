@@ -103,6 +103,15 @@ dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Server=localhost,
 
 Файлът `.env` е в `.gitignore` и не се публикува. В репото има само `.env.example`.
 
+За първия администратор (създава се автоматично при стартиране):
+
+```bash
+dotnet user-secrets set "AdminSeed:Email" "admin@example.com" --project src/RentApart.Web
+dotnet user-secrets set "AdminSeed:Password" "<силна-парола>" --project src/RentApart.Web
+```
+
+Паролата трябва да е поне 8 знака, с главна и малка буква, цифра и специален знак.
+
 ## Структура на базата данни
 
 Схемата се създава от миграциите в `src/RentApart.Data/Migrations`. Основни таблици:
