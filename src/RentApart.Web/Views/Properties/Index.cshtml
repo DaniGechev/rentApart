@@ -1,0 +1,42 @@
+@using RentApart.Data.Models
+@model List<Property>
+@{
+    ViewData["Title"] = "Обяви";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Обяви за имоти</h1>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a asp-action="Create" class="btn btn-primary">Нова обява</a>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Все още няма публикувани обяви.</div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+        @foreach (var item in Model)
+        {
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <span class="badge @(item.ListingType == ListingType.Sale ? "bg-success" : "bg-info text-dark")">
+                            @(item.ListingType == ListingType.Sale ? "Продажба" : "Наем")
+                        </span>
+                        <h2 class="h5 card-title mt-2">@item.Title</h2>
+                        <p class="card-text text-muted mb-1">@item.PropertyType.Name, @item.City.Name</p>
+                        <p class="card-text mb-1">@item.Area кв.м, @item.Rooms стаи</p>
+                        <p class="fw-bold mb-0">@item.Price.ToString("N0") €@(item.ListingType == ListingType.Rent ? " / месец" : "")</p>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Подробности</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

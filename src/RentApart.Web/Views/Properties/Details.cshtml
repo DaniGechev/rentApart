@@ -1,0 +1,44 @@
+@using System.Security.Claims
+@using RentApart.Data.Models
+@model Property
+@{
+    ViewData["Title"] = Model.Title;
+    var userId = User.Claims.FirstOrDefault(c => c.Type == ClaimTypes.NameIdentifier)?.Value;
+    var canModify = User.Identity?.IsAuthenticated == true
+        && (Model.OwnerId == userId || User.IsInRole("Administrator"));
+}
+
+<a asp-action="Index" class="btn btn-link ps-0 mb-2">&larr; Към всички обяви</a>
+
+<div class="card">
+    <div class="card-body">
+        <span class="badge @(Model.ListingType == ListingType.Sale ? "bg-success" : "bg-info text-dark")">
+            @(Model.ListingType == ListingType.Sale ? "Продажба" : "Наем")
+        </span>
+        <h1 class="h3 mt-2">@Model.Title</h1>
+        <p class="text-muted">@Model.PropertyType.Name, @Model.City.Name, @Model.Address</p>
+        <p class="fs-4 fw-bold">@Model.Price.ToString("N0") €@(Model.ListingType == ListingType.Rent ? " / месец" : "")</p>
+
+        <dl class="row">
+            <dt class="col-sm-3">Квадратура</dt>
+            <dd class="col-sm-9">@Model.Area кв.м</dd>
+            <dt class="col-sm-3">Стаи</dt>
+            <dd class="col-sm-9">@Model.Rooms</dd>
+            <dt class="col-sm-3">Публикувана на</dt>
+            <dd class="col-sm-9">@Model.CreatedOn.ToLocalTime().ToString("dd.MM.yyyy")</dd>
+            <dt class="col-sm-3">Публикувана от</dt>
+            <dd class="col-sm-9">@Model.Owner.FullName</dd>
+        </dl>
+
+        <h2 class="h5">Описание</h2>
+        <p style="white-space: pre-line">@Model.Description</p>
+    </div>
+
+    @if (canModify)
+    {
+        <div class="card-footer bg-transparent">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary">Редакция</a>
+            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger">Изтриване</a>
+        </div>
+    }
+</div>

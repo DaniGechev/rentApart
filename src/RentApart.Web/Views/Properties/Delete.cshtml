@@ -1,0 +1,16 @@
+@using RentApart.Data.Models
+@model Property
+@{
+    ViewData["Title"] = "Изтриване на обява";
+}
+
+<h1 class="h3 mb-3">Изтриване на обява</h1>
+
+<div class="alert alert-warning">
+    Сигурни ли сте, че искате да изтриете обявата „@Model.Title“? Действието не може да бъде отменено.
+</div>
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger">Изтрий</button>
+    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Отказ</a>
+</form>

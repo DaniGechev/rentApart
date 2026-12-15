@@ -1,0 +1,23 @@
+@model PropertyFormViewModel
+@{
+    ViewData["Title"] = "Редакция на обява";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h1 class="h3 mb-3">Редакция на обява</h1>
+
+        <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <partial name="_FormFields" model="Model" />
+
+            <button type="submit" class="btn btn-primary">Запази</button>
+            <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Отказ</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

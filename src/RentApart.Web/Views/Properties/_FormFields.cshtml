@@ -1,0 +1,61 @@
+@model PropertyFormViewModel
+
+<input asp-for="Id" type="hidden" />
+
+<div class="mb-3">
+    <label asp-for="Title" class="form-label"></label>
+    <input asp-for="Title" class="form-control" />
+    <span asp-validation-for="Title" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Description" class="form-label"></label>
+    <textarea asp-for="Description" class="form-control" rows="5"></textarea>
+    <span asp-validation-for="Description" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="Address" class="form-label"></label>
+    <input asp-for="Address" class="form-control" />
+    <span asp-validation-for="Address" class="text-danger"></span>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-3">
+        <label asp-for="Price" class="form-label"></label>
+        <input asp-for="Price" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label asp-for="Area" class="form-label"></label>
+        <input asp-for="Area" class="form-control" />
+        <span asp-validation-for="Area" class="text-danger"></span>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label asp-for="Rooms" class="form-label"></label>
+        <input asp-for="Rooms" class="form-control" />
+        <span asp-validation-for="Rooms" class="text-danger"></span>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-3">
+        <label asp-for="ListingType" class="form-label"></label>
+        <select asp-for="ListingType" asp-items="Model.ListingTypes" class="form-select"></select>
+        <span asp-validation-for="ListingType" class="text-danger"></span>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label asp-for="CityId" class="form-label"></label>
+        <select asp-for="CityId" asp-items="Model.Cities" class="form-select">
+            <option value="0">Изберете град</option>
+        </select>
+        <span asp-validation-for="CityId" class="text-danger"></span>
+    </div>
+    <div class="col-md-4 mb-3">
+        <label asp-for="PropertyTypeId" class="form-label"></label>
+        <select asp-for="PropertyTypeId" asp-items="Model.PropertyTypes" class="form-select">
+            <option value="0">Изберете тип</option>
+        </select>
+        <span asp-validation-for="PropertyTypeId" class="text-danger"></span>
+    </div>
+</div>
